@@ -7,9 +7,8 @@ namespace Beerly.Services
 {
     public class LocalImageAnalyzer : IImageAnalyzer, IDisposable
     {
-        
         private const float FaceThreshold = 0.6f;
-        private const float ProminentFaceRatio = 0.02f;   
+        private const float ProminentFaceRatio = 0.02f;
         private const double MinSubjectConfidence = 0.45;
 
         private static readonly float[] ClipMean = { 0.48145466f, 0.4578275f, 0.40821073f };
@@ -83,30 +82,30 @@ namespace Beerly.Services
 
             var faceRatio = LargestFaceRatio(bitmap, models.Face);
             var (score, sharpness) = MeasureQuality(bitmap);
+
             var diagnostics =
-            $"subject={subject} confidence={best.Value:P0} face={faceRatio:P1} sharpness={sharpness:F2} score={score}";
+                $"subject={subject} confidence={best.Value:P0} face={faceRatio:P1} sharpness={sharpness:F2} score={score}";
 
             _logger.LogInformation("Detector: {Diagnostics}", diagnostics);
 
             return new ImageAnalysis(
                 Subject: subject,
                 PersonProminent: faceRatio >= ProminentFaceRatio,
-                WatermarkOrStock: false,   
-                Inappropriate: false,      
+                WatermarkOrStock: false,
+                Inappropriate: false,
                 LabelReadable: sharpness >= 0.3,
                 QualityScore: score,
                 Suggestions: new LabelSuggestions(null, null, null, null, null),
                 Diagnostics: diagnostics);
         }
 
-        
         private Dictionary<string, double> Classify(SKBitmap bitmap, Loaded models)
         {
             const int size = 224;
             const int plane = size * size;
 
             using var crop = ImageOps.Fill(bitmap, size);
-            var pixels = crop.Bytes;   // R, G, B, A for every pixel
+            var pixels = crop.Bytes;   // R, G, B, A 
             var stride = crop.RowBytes;
 
             var data = new float[3 * plane];
@@ -133,7 +132,6 @@ namespace Beerly.Services
             if (embedding.Length != 512) throw new InvalidOperationException("Unexpected CLIP output size.");
             Normalize(embedding);
 
-            
             var logits = models.Prompts.Select(p => 100.0 * Dot(embedding, p.Embedding)).ToArray();
             var max = logits.Max();
             var exp = logits.Select(l => Math.Exp(l - max)).ToArray();
@@ -149,7 +147,6 @@ namespace Beerly.Services
             return byClass;
         }
 
-      
         private float LargestFaceRatio(SKBitmap bitmap, InferenceSession face)
         {
             const int size = 640;
@@ -159,7 +156,6 @@ namespace Beerly.Services
             var pixels = padded.Bytes;
             var stride = padded.RowBytes;
 
-         
             var data = new float[3 * plane];
             for (var y = 0; y < size; y++)
             {
@@ -206,7 +202,6 @@ namespace Beerly.Services
             return largest;
         }
 
-        
         private static (int Score, double Sharpness) MeasureQuality(SKBitmap bitmap)
         {
             using var small = ImageOps.Fit(bitmap, 512);
@@ -231,7 +226,6 @@ namespace Beerly.Services
 
             brightness /= gray.Length;
 
-            
             double sum = 0, sumSquares = 0;
             var count = 0;
 
