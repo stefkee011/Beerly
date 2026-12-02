@@ -11,9 +11,11 @@ namespace Beerly.Models
 
         [Required]
         public string Brewery { get; set; } = string.Empty;
+        public int? BreweryId { get; set; }
 
         [Required]
         public string Style {  get; set; } = string.Empty;
+        public int? StyleId { get; set; }
 
         [Required]
         [Range(0.1, 100, ErrorMessage = "ABV must be between 0.1 and 100.")]
