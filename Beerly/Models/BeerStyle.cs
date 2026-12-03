@@ -16,7 +16,7 @@ namespace Beerly.Models
         [MaxLength(40)]
         public string? Family { get; set; }
 
-        public ModerationStatus Status { get; set; } = ModerationStatus.Pending;
+        public ModerationStatus Status { get; set; } = ModerationStatus.Unverified;
 
         public int? CreatedByUserId { get; set; }
 

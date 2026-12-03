@@ -27,7 +27,7 @@ namespace Beerly.Data
                     Name = name,
                     NormalizedName = normalized,
                     Family = family,
-                    Status = ModerationStatus.Approved
+                    Status = ModerationStatus.Verified
                 });
                 added++;
             }
@@ -65,7 +65,7 @@ namespace Beerly.Data
                         Name = Truncate(beer.Brewery.Trim(), 100),
                         NormalizedName = Truncate(breweryKey.Item1, 150),
                         Country = beer.Country,
-                        Status = ModerationStatus.Approved,
+                        Status = ModerationStatus.Verified,
                         Source = "migrated"
                     };
 
@@ -88,7 +88,7 @@ namespace Beerly.Data
                         Name = Truncate(beer.Style.Trim(), 60),
                         NormalizedName = styleKey,
                         Family = "Other",
-                        Status = ModerationStatus.Approved
+                        Status = ModerationStatus.Verified
                     };
 
                     context.BeerStyles.Add(style);

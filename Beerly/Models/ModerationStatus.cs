@@ -2,8 +2,8 @@
 {
     public enum ModerationStatus
     {
-        Pending,    
-        Approved,
-        Rejected
+        Unverified,   
+        Verified,     
+        Hidden        
     }
 }

@@ -17,7 +17,7 @@ namespace Beerly.Models
         [Required, StringLength(2, MinimumLength = 2)]
         public string Country { get; set; } = string.Empty;
 
-        public ModerationStatus Status { get; set; } = ModerationStatus.Pending;
+        public ModerationStatus Status { get; set; } = ModerationStatus.Unverified;
 
        
         [MaxLength(30)]

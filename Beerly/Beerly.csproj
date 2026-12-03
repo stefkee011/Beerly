@@ -20,4 +20,8 @@
     <PackageReference Include="SkiaSharp" Version="4.157.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Data\BlockedWords\" />
+  </ItemGroup>
+
 </Project>

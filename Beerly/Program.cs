@@ -53,6 +53,7 @@ Directory.CreateDirectory(uploadsPath);
 builder.Services.AddSingleton<IImageStorage>(new LocalImageStorage(uploadsPath));
 builder.Services.AddSingleton<ImageProcessor>();
 builder.Services.AddSingleton<IImageAnalyzer, LocalImageAnalyzer>();
+builder.Services.AddSingleton<BlockedWords>();
 
 builder.Services.AddRateLimiter(options =>
 {
